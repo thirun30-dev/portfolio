@@ -1,0 +1,16 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local settings (SITE_URL etc.)
+.env
+.env.*
+
+# Backups of replaced assets, kept locally only
+originals/
+
+# Editor and OS clutter
+.DS_Store
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#18191c" />
+      <stop offset="100%" stop-color="#07080b" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)" />
+  <rect width="800" height="1000" fill="url(#grid)" />
+  <rect x="28" y="28" width="744" height="944" rx="28" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+  <text x="64" y="96" fill="#e5e7eb" font-family="monospace" font-size="22" font-weight="700" letter-spacing="3">04 // IN DEVELOPMENT</text>
+  <text x="64" y="156" fill="#fafafa" font-family="sans-serif" font-size="52" font-weight="700">18-DOF Humanoid</text>
+  <text x="64" y="196" fill="#9ca3af" font-family="sans-serif" font-size="22">SolidWorks · Servo Actuation · Gait Kinematics</text>
+  <g transform="translate(400,500)" stroke="#e5e7eb" stroke-width="4" fill="#0c0c0f">
+    <circle cx="0" cy="-190" r="34" />
+    <line x1="0" y1="-156" x2="0" y2="-120" />
+    <line x1="-100" y1="-110" x2="100" y2="-110" />
+    <line x1="0" y1="-120" x2="0" y2="20" />
+    <line x1="-100" y1="-110" x2="-135" y2="-25" />
+    <line x1="-135" y1="-25" x2="-150" y2="60" />
+    <line x1="100" y1="-110" x2="135" y2="-25" />
+    <line x1="135" y1="-25" x2="150" y2="60" />
+    <line x1="-58" y1="20" x2="58" y2="20" />
+    <line x1="-58" y1="20" x2="-68" y2="120" />
+    <line x1="-68" y1="120" x2="-74" y2="215" />
+    <line x1="58" y1="20" x2="68" y2="120" />
+    <line x1="68" y1="120" x2="74" y2="215" />
+    <circle cx="-100" cy="-110" r="12" /><circle cx="100" cy="-110" r="12" />
+    <circle cx="-135" cy="-25" r="10" /><circle cx="135" cy="-25" r="10" />
+    <circle cx="0" cy="-50" r="12" /><circle cx="0" cy="20" r="12" />
+    <circle cx="-58" cy="20" r="12" /><circle cx="58" cy="20" r="12" />
+    <circle cx="-68" cy="120" r="11" /><circle cx="68" cy="120" r="11" />
+    <circle cx="-74" cy="215" r="10" /><circle cx="74" cy="215" r="10" />
+  </g>
+  <rect x="64" y="832" width="672" height="96" rx="16" fill="rgba(12,12,15,0.85)" stroke="rgba(255,255,255,0.12)" />
+  <text x="92" y="874" fill="#e5e7eb" font-family="monospace" font-size="18">ACTUATION: 18 DEGREES OF FREEDOM</text>
+  <text x="92" y="906" fill="#9ca3af" font-family="sans-serif" font-size="19">Bipedal balance, joint CAD design &amp; motion control</text>
+</svg>
