@@ -14,7 +14,9 @@ npm run build
 ```
 The production bundle is generated in `dist/` and can be deployed to GitHub Pages, Netlify, or Vercel.
 
-Set `SITE_URL` (for example in a `.env` file: `SITE_URL=https://your-domain.com`) before building, so link previews on LinkedIn, WhatsApp and others show the preview image.
+**GitHub Pages:** every push to `main` builds and publishes the site through `.github/workflows/deploy.yml` (Settings → Pages → Source: GitHub Actions).
+
+For other hosts, set `SITE_URL` (for example in a `.env` file: `SITE_URL=https://your-domain.com`) before building, so link previews on LinkedIn, WhatsApp and others show the preview image.
 
 External assets loaded at runtime:
 - Orbitron, Space Grotesk and Inter fonts from Google Fonts

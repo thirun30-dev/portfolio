@@ -1,3 +1,6 @@
+// Public files live under the site's base path (e.g. /portfolio/ on GitHub Pages).
+export const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export const NAV_LINKS = [
   { href: '#home', id: 'home', label: 'Home' },
   { href: '#about', id: 'about', label: 'About' },
@@ -275,43 +278,43 @@ export const PROJECTS = [
 
 export const PROJECT_GALLERY = [
   {
-    image: '/projects/bumbleb.svg',
-    model: '/models/bumbleb.glb',
+    image: asset('projects/bumbleb.svg'),
+    model: asset('models/bumbleb.glb'),
     alt: 'BUMBLEB AMR autonomous warehouse robot preview',
     title: '01 · BUMBLEB AMR',
     caption: 'ROS 2 · SLAM · Nav2 warehouse robot & live web mission dashboard',
   },
   {
-    image: '/projects/novabot.svg',
-    model: '/models/novabot.glb',
+    image: asset('projects/novabot.svg'),
+    model: asset('models/novabot.glb'),
     alt: 'Nova-Bot differential-drive robot schematic',
     title: '02 · Nova-Bot',
     caption: 'Raspberry Pi 5, Arduino Nano, RPLidar A1M8 & Gazebo simulation',
   },
   {
-    image: '/projects/edge.svg',
-    model: '/models/edge.glb',
+    image: asset('projects/edge.svg'),
+    model: asset('models/edge.glb'),
     alt: 'E.D.G.E. multi-robot fleet planner architecture',
     title: '03 · E.D.G.E. fleet brain',
     caption: 'Local LLM task planner with safety gate across AMRs, arm & humanoid',
   },
   {
-    image: '/projects/humanoid.svg',
-    model: '/models/humanoid.glb',
+    image: asset('projects/humanoid.svg'),
+    model: asset('models/humanoid.glb'),
     alt: '18-DOF humanoid kinematic joint layout',
     title: '04 · 18-DOF humanoid',
     caption: 'Full-body joint CAD, servo actuation & bipedal gait kinematics',
   },
   {
-    image: '/projects/optimus.svg',
-    model: '/models/optimus.glb',
+    image: asset('projects/optimus.svg'),
+    model: asset('models/optimus.glb'),
     alt: 'OPTIMUS AI assistant system diagram',
     title: '05 · OPTIMUS AI',
     caption: 'System checks, encryption, video analysis & Telegram bot interface',
   },
   {
-    image: '/projects/glowcart.svg',
-    model: '/models/glowcart.glb',
+    image: asset('projects/glowcart.svg'),
+    model: asset('models/glowcart.glb'),
     alt: 'GlowCart Python and SQL backend schema',
     title: '06 · GlowCart',
     caption: 'Python & SQL catalog, cart and order backend architecture',
@@ -427,7 +430,7 @@ export const ACHIEVEMENTS = [
 
 // Photos for the About card. Put files in public/about/ and list them here.
 // With more than one, thumbnails appear under the card to switch between them.
-export const PROFILE_PHOTOS = ['/about/Thirunavukkarasu.png'];
+export const PROFILE_PHOTOS = [asset('about/Thirunavukkarasu.png')];
 
 // Every project in display order, with its gallery image and 3D model.
 // To add a repo or demo link to a project, give it a `link` like Nova-Bot's.

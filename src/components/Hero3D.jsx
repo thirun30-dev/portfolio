@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import AnimatedContent from './AnimatedContent';
 import { createRobotScene } from './heroRobot';
+import { asset } from '../data/portfolioData';
 
 
-export const RESUME_URL = '/resume/Thirunavukkarasu_Veeramani_Resume.pdf';
+export const RESUME_URL = asset('resume/Thirunavukkarasu_Veeramani_Resume.pdf');
 
 // Facts taken from the resume.
 const FACTS = [
