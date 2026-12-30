@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import AnimatedContent from './AnimatedContent';
 import { createRobotScene } from './heroRobot';
+import { openResumeViewer } from './ResumeViewer';
 import { asset } from '../data/portfolioData';
 
 
@@ -8,10 +9,10 @@ export const RESUME_URL = asset('resume/Thirunavukkarasu_Veeramani_Resume.pdf');
 
 // Facts taken from the resume.
 const FACTS = [
-  ['8.47', 'CGPA · B.E. Robotics'],
+  ['8.45', 'CGPA · B.E. Robotics'],
   ['4', 'hackathon & contest wins'],
   ['1', 'journal paper'],
-  ['10', 'certifications'],
+  ['11', 'certifications'],
 ];
 
 export default function Hero3D() {
@@ -88,7 +89,16 @@ export default function Hero3D() {
           <a className="pill" href="#projects">
             Explore projects
           </a>
-          <a className="pill ghost" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+          <a
+            className="pill ghost"
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.preventDefault();
+              openResumeViewer();
+            }}
+          >
             Resume ↗
           </a>
         </div>

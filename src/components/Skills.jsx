@@ -5,29 +5,28 @@ import GlareHover from './GlareHover';
 import LogoLoop from './LogoLoop';
 
 const DARK_HOVER_OVERRIDES = {
-  'ROS 2': '#7dd3fc',
-  'Ollama / local LLMs': '#fafafa',
-  'System integration': '#cbd5e1',
+  'ROS 2 (Jazzy & Humble)': '#7dd3fc',
+  GitHub: '#f4f4f5',
 };
 
-function SkillIcon({ skill }) {
-  if (skill.si) {
-    return <i className={`si si-${skill.si}`} aria-hidden="true" />;
-  }
-  return <b aria-hidden="true">{skill.monogram}</b>;
+// Every skill gets the same extruded 3D tile; brand icon or monogram sits on it.
+function Logo3D({ skill, large }) {
+  return (
+    <span
+      className={`sk-3d${large ? ' sk-3d--lg' : ''}`}
+      style={{ '--c': skill.color }}
+      aria-hidden="true"
+    >
+      {skill.si ? <i className={`si si-${skill.si}`} /> : <b>{skill.monogram}</b>}
+    </span>
+  );
 }
 
 const TECH_LOGOS = SKILLS.map((skill, index) => ({
   title: skill.name,
   index,
   hoverColor: DARK_HOVER_OVERRIDES[skill.name] || skill.color,
-  node: skill.si ? (
-    <i className={`si si-${skill.si}`} aria-hidden="true" />
-  ) : (
-    <span className="sk-loop-badge" aria-hidden="true">
-      <span>{skill.monogram}</span>
-    </span>
-  ),
+  node: <Logo3D skill={skill} />,
 }));
 
 // Wraps each logo so hovering or clicking it can tell us which skill it is.
@@ -77,12 +76,11 @@ export default function Skills() {
             renderItem={renderLogo}
             speed={85}
             direction="left"
-            logoHeight={36}
-            gap={48}
+            logoHeight={56}
+            gap={44}
             hoverSpeed={0}
             scaleOnHover
-            magnify={0.35}
-            muted={0.4}
+            magnify={0.28}
             labels="below"
             fadeOut
             fadeOutWidth={0.1}
@@ -104,8 +102,8 @@ export default function Skills() {
         >
           <aside className="dt" aria-live="polite">
             <div className="hd" key={activeSkill.name}>
-              <span className="ic" style={{ color: activeSkill.color }}>
-                <SkillIcon skill={activeSkill} />
+              <span className="ic">
+                <Logo3D skill={activeSkill} large />
               </span>
               <div>
                 <h3>{activeSkill.name}</h3>
@@ -130,8 +128,8 @@ export default function Skills() {
         </GlareHover>
 
         <p className="note2">
-          Logos from the open-source Simple Icons set; SolidWorks shows its
-          maker, Dassault Systèmes.
+          Brand glyphs from the open-source Simple Icons set; SolidWorks shows
+          its maker, Dassault Systèmes.
         </p>
       </div>
     </section>

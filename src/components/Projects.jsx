@@ -51,7 +51,7 @@ export default function Projects() {
 
             <article className="pj-info" aria-live="polite" key={project.title}>
               <span className={project.featured ? 'tag flag' : 'pj-info-st'}>
-                {project.number} · {project.featured ? 'Featured project' : project.status}
+                {project.number} · {project.status}
               </span>
               <h3>{project.title}</h3>
               <p className="pj-info-cap">{project.caption}</p>

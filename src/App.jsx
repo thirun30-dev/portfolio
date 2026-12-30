@@ -3,11 +3,11 @@ import Hero3D from './components/Hero3D';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Research from './components/Research';
 import CardsSection from './components/CardsSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Landing from './components/Landing';
+import ResumeViewer from './components/ResumeViewer';
 import { ACHIEVEMENTS, CERTIFICATIONS } from './data/portfolioData';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigationState } from './hooks/usePortfolioEffects';
@@ -48,7 +48,6 @@ export default function App() {
       <About />
       <Skills />
       <Projects />
-      <Research />
       <CardsSection
         id="certifications"
         title="Certifications"
@@ -64,6 +63,7 @@ export default function App() {
       />
       <Contact />
       <Footer />
+      <ResumeViewer />
     </>
   );
 }

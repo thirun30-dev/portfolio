@@ -2,6 +2,7 @@ import { useTilt } from '../hooks/usePortfolioEffects';
 import AnimatedContent from './AnimatedContent';
 import ClickSpark from './ClickSpark';
 import { RESUME_URL } from './Hero3D';
+import { openResumeViewer } from './ResumeViewer';
 import GlareHover from './GlareHover';
 
 function LinkedInIcon() {
@@ -99,7 +100,16 @@ export default function Contact() {
                 <GitHubIcon />
                 <span>GitHub</span>
               </a>
-              <a className="social-btn" href={RESUME_URL} target="_blank" rel="noopener noreferrer">
+              <a
+                className="social-btn"
+                href={RESUME_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openResumeViewer();
+                }}
+              >
                 <ResumeIcon />
                 <span>Resume</span>
               </a>
