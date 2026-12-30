@@ -252,14 +252,15 @@ export const PROJECTS = [
 
 export const PROJECT_GALLERY = [
   {
-    image: asset('projects/bumbleb.jpg'),
-    model: asset('models/bumbleb.glb'),
+    image: asset('projects/amr.png'),
+    model: asset('models/amr.glb'),
+    video: asset('projects/amr-intro.mp4'),
     alt: 'BUMBLEB AMR autonomous warehouse robot preview',
     title: '01 · BUMBLEB AMR',
     caption: 'ROS 2 · SLAM · Nav2 warehouse robot & live web mission dashboard',
   },
   {
-    image: asset('projects/novabot.jpg'),
+    image: asset('projects/novabot.png'),
     model: asset('models/novabot.glb'),
     alt: 'Nova-Bot differential-drive robot preview',
     title: '02 · Nova-Bot',
@@ -273,8 +274,9 @@ export const PROJECT_GALLERY = [
     caption: 'Full-body joint CAD, servo actuation & bipedal gait kinematics',
   },
   {
-    image: asset('projects/self-balancing.jpg'),
-    alt: 'Self-Balancing Robot preview',
+    image: asset('projects/zeno_robot.png'),
+    model: asset('models/zeno_robot.glb'),
+    alt: 'Self-Balancing Robot (Zeno) preview',
     title: '04 · Self-Balancing Robot',
     caption: 'ESP32-S3, MPU motion sensor, N20 geared motors & feedback control',
   },
@@ -389,6 +391,7 @@ export const ALL_PROJECTS = [FEATURED_PROJECT, ...PROJECTS].map((project, i) => 
     image: media.image,
     alt: media.alt,
     model: media.model,
+    video: media.video,
     caption: media.caption,
     // Tools from the Skills list whose "Used in" mentions this project.
     tools: SKILLS.filter((skill) =>

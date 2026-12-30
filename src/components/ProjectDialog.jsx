@@ -24,6 +24,20 @@ class ViewerBoundary extends Component {
 function Viewer({ project, view }) {
   const [loaded, setLoaded] = useState(false);
 
+  if (view === 'video' && project.video) {
+    return (
+      <video
+        className="pd-img"
+        src={project.video}
+        poster={project.image}
+        controls
+        playsInline
+        autoPlay
+        muted
+        loop
+      />
+    );
+  }
   if (view === 'image' || !project.model) {
     return <img className="pd-img" src={project.image} alt={project.alt || ''} />;
   }
@@ -50,6 +64,7 @@ export default function ProjectDialog({ projects, index, onIndexChange, onClose 
   const ref = useRef(null);
   const [view, setView] = useState('3d');
   const project = projects[index];
+  const activeView = view === 'video' && !project.video ? '3d' : view;
   const go = (step) => onIndexChange((index + step + projects.length) % projects.length);
 
   useEffect(() => {
@@ -80,17 +95,22 @@ export default function ProjectDialog({ projects, index, onIndexChange, onClose 
       <div className="pd-grid">
         <div className="pd-media">
           <div className="pd-tabs" role="group" aria-label="View">
-            <button type="button" aria-pressed={view === '3d'} onClick={() => setView('3d')}>
+            <button type="button" aria-pressed={activeView === '3d'} onClick={() => setView('3d')}>
               3D model
             </button>
-            <button type="button" aria-pressed={view === 'image'} onClick={() => setView('image')}>
+            <button type="button" aria-pressed={activeView === 'image'} onClick={() => setView('image')}>
               Image
             </button>
+            {project.video && (
+              <button type="button" aria-pressed={activeView === 'video'} onClick={() => setView('video')}>
+                Video
+              </button>
+            )}
           </div>
           <div className="p3d-stage">
-            <Viewer key={`${project.title}-${view}`} project={project} view={view} />
+            <Viewer key={`${project.title}-${activeView}`} project={project} view={activeView} />
           </div>
-          {view === '3d' && (
+          {activeView === '3d' && (
             <p className="p3d-hint">
               Drag to rotate · pinch or Ctrl/⌘ + scroll to zoom · double-click to reset
             </p>
