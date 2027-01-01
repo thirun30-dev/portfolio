@@ -9,7 +9,7 @@ export const RESUME_URL = asset('resume/Thirunavukkarasu_Veeramani_Resume.pdf');
 
 // Facts taken from the resume.
 const FACTS = [
-  ['8.45', 'CGPA · B.E. Robotics'],
+  ['8.47', 'CGPA · B.E. Robotics'],
   ['4', 'hackathon & contest wins'],
   ['1', 'journal paper'],
   ['11', 'certifications'],
